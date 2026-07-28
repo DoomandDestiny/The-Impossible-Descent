@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cxoj45iie4ysl"]
+
+[ext_resource type="Texture2D" uid="uid://bkfusder6w2dg" path="res://pixilart-drawing (3).png" id="1_x8fbi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_41u45"]
+bounce = 0.51
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_00m5o"]
+radius = 12.0415945
+
+[node name="Ball" type="RigidBody2D" unique_id=1571551697]
+physics_material_override = SubResource("PhysicsMaterial_41u45")
+gravity_scale = 4.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755038557]
+texture = ExtResource("1_x8fbi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=385246518]
+position = Vector2(-3, -6)
+shape = SubResource("CircleShape2D_00m5o")

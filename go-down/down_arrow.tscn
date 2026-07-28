@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bk85oddyjm7nn"]
+
+[ext_resource type="Texture2D" uid="uid://b3tldhpklm4p3" path="res://New Piskel-1.png.png" id="1_1frq1"]
+[ext_resource type="Script" uid="uid://bffwc8vj2t4r4" path="res://down_arrow.gd" id="1_8udgb"]
+[ext_resource type="Texture2D" uid="uid://bojoje8xbqxg4" path="res://New Piskel-2.png.png" id="2_8udgb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jamor"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1frq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8udgb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8udgb"]
+size = Vector2(206, 20)
+
+[node name="DownArrow" type="Area2D" unique_id=1147566095]
+script = ExtResource("1_8udgb")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=352627498]
+sprite_frames = SubResource("SpriteFrames_jamor")
+frame_progress = 0.84585065
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2070450745]
+shape = SubResource("RectangleShape2D_8udgb")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
